@@ -1,1038 +1,1639 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PUNYA SASIT HAREN - BUKTI</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Bank Data Processor - One Piece Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Pirata+One&family=Righteous&family=Russo+One&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         :root {
-            --primary-red: #dc2626;
-            --secondary-red: #b91c1c;
-            --accent-red: #ef4444;
-            --dark-red: #7f1d1d;
-            --darker-red: #450a0a;
-            --light-red: #991b1b;
-            --text-color: #f8fafc;
-            --success-color: #10b981;
-            --danger-color: #ef4444;
-            --warning-color: #f59e0b;
-            --gold-color: #fbbf24;
-            --shadow: 0 8px 30px rgba(220, 38, 38, 0.15);
-            --radius: 12px;
-            --glow: 0 0 30px rgba(220, 38, 38, 0.3);
+            --treasure-gold: #ffd700;
+            --ocean-blue: #1e5a8e;
+            --ocean-dark: #0a2342;
+            --straw-yellow: #f4c430;
+            --skull-white: #f8f8f8;
+            --wanted-red: #d32f2f;
+            --wood-brown: #8b4513;
+            --wood-dark: #5a2d0c;
         }
 
         body {
-            background: linear-gradient(135deg, #0f0a0a 0%, #1a0f0f 50%, #450a0a 100%);
+            font-family: 'Righteous', cursive;
+            background: linear-gradient(180deg, #1e5a8e 0%, #0a2342 100%);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             padding: 20px;
-            color: var(--text-color);
             position: relative;
             overflow-x: hidden;
         }
 
-        .fire-bg {
+        /* Ocean waves background */
+        .ocean-bg {
             position: fixed;
-            top: 0;
+            bottom: 0;
             left: 0;
             width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 80%, rgba(220, 38, 38, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(185, 28, 28, 0.12) 0%, transparent 50%),
-                radial-gradient(circle at 40% 40%, rgba(239, 68, 68, 0.1) 0%, transparent 50%);
-            z-index: -1;
-            animation: firePulse 8s ease-in-out infinite;
+            height: 200px;
+            z-index: 0;
+            overflow: hidden;
         }
 
-        .stars {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        .star {
+        .wave {
             position: absolute;
-            background-color: white;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0,50 Q300,100 600,50 T1200,50 L1200,120 L0,120 Z' fill='%23164a7a' opacity='0.5'/%3E%3C/svg%3E");
+            background-size: 600px 120px;
+            animation: wave-animation 15s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0,70 Q300,20 600,70 T1200,70 L1200,120 L0,120 Z' fill='%231e5a8e' opacity='0.7'/%3E%3C/svg%3E");
+            background-size: 600px 120px;
+            animation: wave-animation 10s linear infinite reverse;
+        }
+
+        @keyframes wave-animation {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-600px); }
+        }
+
+        /* Clouds */
+        .clouds {
+            position: fixed;
+            top: 50px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            z-index: 0;
+        }
+
+        .cloud {
+            position: absolute;
+            width: 100px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            animation: float-cloud 30s linear infinite;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
             border-radius: 50%;
-            animation: twinkle 5s infinite;
         }
 
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; }
-            50% { opacity: 1; }
+        .cloud::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
         }
 
-        @keyframes firePulse {
-            0%, 100% { opacity: 0.6; }
-            50% { opacity: 0.9; }
+        .cloud::after {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            right: 10px;
+        }
+
+        .cloud:nth-child(1) { top: 20%; left: -100px; animation-duration: 40s; }
+        .cloud:nth-child(2) { top: 50%; left: -150px; animation-duration: 35s; animation-delay: 5s; }
+        .cloud:nth-child(3) { top: 70%; left: -120px; animation-duration: 45s; animation-delay: 10s; }
+
+        @keyframes float-cloud {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
         }
 
         .container {
-            width: 100%;
-            max-width: 1100px;
-            background: rgba(127, 29, 29, 0.85);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            animation: fadeIn 0.8s ease;
-            border: 1px solid rgba(220, 38, 38, 0.2);
-            backdrop-filter: blur(20px);
+            max-width: 1600px;
+            margin: 0 auto;
             position: relative;
+            z-index: 1;
         }
 
-        .container::before {
+        /* Header - Wanted Poster Style */
+        .header {
+            background: linear-gradient(135deg, #f4e4c1 0%, #d4c4a1 100%);
+            border: 8px solid var(--wood-dark);
+            border-radius: 0;
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 0 50px rgba(139, 69, 19, 0.2);
+            transform: rotate(-1deg);
+        }
+
+        .header::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(to right, transparent, var(--primary-red), var(--accent-red), transparent);
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background: var(--wood-brown);
+            border-radius: 5px;
+            box-shadow: 
+                inset 0 3px 5px rgba(0, 0, 0, 0.3),
+                0 5px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .luffy-hat-pin {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
             z-index: 10;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+        .luffy-hat-pin img {
+            width: 100%;
+            height: auto;
+            display: block;
         }
 
-        .header {
-            background: linear-gradient(135deg, var(--darker-red), var(--dark-red));
-            color: var(--text-color);
-            padding: 30px 30px;
+        .wanted-banner {
+            display: grid;
+            grid-template-columns: 120px 1fr 120px;
+            align-items: center;
+            gap: 20px;
+            background: var(--wanted-red);
+            color: white;
+            padding: 15px 30px;
+            font-family: 'Bangers', cursive;
+            border: 4px solid var(--wood-dark);
+            margin-bottom: 25px;
+            transform: rotate(1deg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .wanted-banner .hat-left,
+        .wanted-banner .hat-right {
+            width: 100px;
+            height: 100px;
+        }
+
+        .wanted-banner .hat-left img,
+        .wanted-banner .hat-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .wanted-banner .wanted-text {
+            font-size: 3rem;
+            letter-spacing: 5px;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.5);
             text-align: center;
-            position: relative;
-            overflow: hidden;
-            border-bottom: 1px solid rgba(220, 38, 38, 0.3);
+        }
+
+        .header-content {
+            text-align: center;
+        }
+
+        .jolly-roger {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.4));
+        }
+
+        .jolly-roger img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         .header h1 {
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-            font-weight: 700;
-            position: relative;
-            background: linear-gradient(135deg, var(--primary-red), var(--accent-red));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 2px 10px rgba(220, 38, 38, 0.3);
+            font-family: 'Pirata One', cursive;
+            font-size: 4rem;
+            color: var(--wood-dark);
+            text-shadow: 
+                3px 3px 0px var(--treasure-gold),
+                6px 6px 0px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+            letter-spacing: 3px;
         }
 
-        .header p {
-            opacity: 0.9;
-            font-size: 1rem;
-            position: relative;
-            color: #cbd5e1;
-            max-width: 600px;
-            margin: 0 auto;
+        .bounty-amount {
+            font-family: 'Bangers', cursive;
+            font-size: 2.5rem;
+            color: var(--wanted-red);
+            background: white;
+            padding: 10px 30px;
+            border: 3px dashed var(--wood-dark);
+            display: inline-block;
+            transform: rotate(-2deg);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
         }
 
-        .header-icon {
-            font-size: 1.8rem;
-            margin-right: 10px;
-            background: linear-gradient(135deg, var(--primary-red), var(--accent-red));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .bounty-amount::before {
+            content: '฿';
         }
 
+        .header-subtitle {
+            font-family: 'Russo One', sans-serif;
+            font-size: 1.3rem;
+            color: var(--ocean-dark);
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Content Grid */
         .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* Panel - Treasure Chest/Map Style */
+        .panel {
+            background: linear-gradient(135deg, #2a1810 0%, #4a2810 100%);
+            border: 6px solid var(--treasure-gold);
+            border-radius: 15px;
             padding: 30px;
-        }
-
-        .upload-area {
-            border: 2px dashed rgba(220, 38, 38, 0.4);
-            border-radius: var(--radius);
-            padding: 20px 15px;
-            text-align: center;
-            margin-bottom: 30px;
-            background: rgba(153, 27, 27, 0.5);
-            transition: all 0.3s ease;
-            cursor: pointer;
             position: relative;
-            overflow: hidden;
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.6),
+                inset 0 0 30px rgba(255, 215, 0, 0.1);
         }
 
-        .upload-area::before {
+        .panel::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(220, 38, 38, 0.05), rgba(185, 28, 28, 0.05));
-            z-index: -1;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            pointer-events: none;
         }
 
-        .upload-area.active {
-            border-color: var(--primary-red);
-            background: rgba(220, 38, 38, 0.1);
-            box-shadow: var(--glow);
-        }
-
-        .upload-area:hover {
-            background: rgba(220, 38, 38, 0.15);
-            border-color: var(--accent-red);
-            transform: translateY(-3px);
-        }
-
-        .upload-area i {
-            font-size: 2.2rem;
-            color: var(--accent-red);
-            margin-bottom: 12px;
-            filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.3));
-        }
-
-        .upload-area h3 {
-            color: var(--primary-red);
-            margin-bottom: 8px;
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-
-        .upload-area p {
-            color: #cbd5e1;
-            opacity: 0.9;
-            margin-bottom: 12px;
-            font-size: 0.85rem;
-            line-height: 1.4;
-        }
-
-        .paste-info {
-            background: rgba(251, 191, 36, 0.1);
-            border: 1px solid rgba(251, 191, 36, 0.3);
-            border-radius: 8px;
-            padding: 6px 10px;
-            margin-top: 12px;
-            color: var(--warning-color);
-            font-size: 0.75rem;
-            max-width: 400px;
-            margin-left: auto;
-            margin-right: auto;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn {
-            background: linear-gradient(135deg, var(--primary-red), var(--secondary-red));
-            color: white;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn::before {
-            content: '';
+        /* Corner decorations - UPDATED WITH IMAGES */
+        .corner-ornament {
             position: absolute;
-            top: 0;
-            left: -100%;
+            width: 60px;
+            height: 60px;
+            z-index: 10;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+        }
+
+        .corner-ornament img {
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: all 0.5s;
+            object-fit: cover;
+            display: block;
         }
 
-        .btn:hover::before {
-            left: 100%;
+        /* Position each corner */
+        .corner-ornament.tl { 
+            top: -10px; 
+            left: -10px;
+            animation: corner-bounce-tl 2s ease-in-out infinite;
+        }
+        
+        .corner-ornament.tr { 
+            top: -10px; 
+            right: -10px;
+            animation: corner-bounce-tr 2.2s ease-in-out infinite 0.3s;
+        }
+        
+        .corner-ornament.bl { 
+            bottom: -10px; 
+            left: -10px;
+            animation: corner-bounce-bl 2.5s ease-in-out infinite 0.6s;
+        }
+        
+        .corner-ornament.br { 
+            bottom: -10px; 
+            right: -10px;
+            animation: corner-bounce-br 2.3s ease-in-out infinite 0.9s;
         }
 
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
-            background: linear-gradient(135deg, var(--accent-red), var(--primary-red));
+        /* Corner animations - Different for each corner - CONTINUOUS WIGGLE */
+        @keyframes corner-bounce-tl {
+            0% { 
+                transform: rotate(-5deg) scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+            }
+            25% { 
+                transform: rotate(-15deg) scale(1.08);
+                filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.9));
+            }
+            50% { 
+                transform: rotate(-8deg) scale(1.05);
+                filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.7));
+            }
+            75% { 
+                transform: rotate(-12deg) scale(1.1);
+                filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.8));
+            }
+            100% { 
+                transform: rotate(-5deg) scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+            }
         }
 
-        .btn-secondary {
-            background: linear-gradient(135deg, var(--accent-red), var(--primary-red));
+        @keyframes corner-bounce-tr {
+            0% { 
+                transform: rotate(5deg) scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+            }
+            25% { 
+                transform: rotate(15deg) scale(1.08);
+                filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.9));
+            }
+            50% { 
+                transform: rotate(8deg) scale(1.05);
+                filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.7));
+            }
+            75% { 
+                transform: rotate(12deg) scale(1.1);
+                filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.8));
+            }
+            100% { 
+                transform: rotate(5deg) scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+            }
         }
 
-        .btn-success {
-            background: linear-gradient(135deg, var(--success-color), #059669);
+        @keyframes corner-bounce-bl {
+            0% { 
+                transform: rotate(-3deg) scale(1) translateY(0);
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+            }
+            20% { 
+                transform: rotate(-8deg) scale(1.06) translateY(-3px);
+                filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.8));
+            }
+            40% { 
+                transform: rotate(2deg) scale(1.1) translateY(-5px);
+                filter: drop-shadow(0 0 25px rgba(255, 215, 0, 1));
+            }
+            60% { 
+                transform: rotate(-5deg) scale(1.08) translateY(-4px);
+                filter: drop-shadow(0 0 22px rgba(255, 215, 0, 0.9));
+            }
+            80% { 
+                transform: rotate(-10deg) scale(1.12) translateY(-6px);
+                filter: drop-shadow(0 0 28px rgba(255, 215, 0, 1));
+            }
+            100% { 
+                transform: rotate(-3deg) scale(1) translateY(0);
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+            }
         }
 
-        .btn-danger {
-            background: linear-gradient(135deg, var(--danger-color), #dc2626);
+        @keyframes corner-bounce-br {
+            0% { 
+                transform: rotate(3deg) scale(1) translateY(0);
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+            }
+            20% { 
+                transform: rotate(8deg) scale(1.06) translateY(-3px);
+                filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.8));
+            }
+            40% { 
+                transform: rotate(-2deg) scale(1.1) translateY(-5px);
+                filter: drop-shadow(0 0 25px rgba(255, 215, 0, 1));
+            }
+            60% { 
+                transform: rotate(5deg) scale(1.08) translateY(-4px);
+                filter: drop-shadow(0 0 22px rgba(255, 215, 0, 0.9));
+            }
+            80% { 
+                transform: rotate(10deg) scale(1.12) translateY(-6px);
+                filter: drop-shadow(0 0 28px rgba(255, 215, 0, 1));
+            }
+            100% { 
+                transform: rotate(3deg) scale(1) translateY(0);
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+            }
         }
 
-        .btn-warning {
-            background: linear-gradient(135deg, var(--warning-color), #d97706);
+        /* Hover effect for corners - keeps wiggling but adds extra glow */
+        .corner-ornament:hover {
+            filter: drop-shadow(0 0 30px rgba(255, 215, 0, 1)) brightness(1.2) !important;
+            transition: filter 0.3s ease;
         }
 
-        .btn-gold {
-            background: linear-gradient(135deg, var(--gold-color), #f59e0b);
-        }
-
-        .uploaded-images {
-            margin-top: 40px;
-        }
-
-        .uploaded-images-header {
+        .panel-header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             margin-bottom: 25px;
             padding-bottom: 20px;
-            border-bottom: 1px solid rgba(220, 38, 38, 0.3);
+            border-bottom: 3px solid var(--treasure-gold);
         }
 
-        .uploaded-images h2 {
-            color: var(--primary-red);
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
-
-        .action-buttons {
+        .panel-title {
             display: flex;
+            align-items: center;
             gap: 15px;
         }
 
-        .image-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
+        .panel-icon {
+            font-size: 2.5rem;
+            animation: icon-spin 3s ease-in-out infinite;
         }
 
-        .image-item {
-            background: linear-gradient(145deg, rgba(153, 27, 27, 0.8), rgba(127, 29, 29, 0.9));
-            border-radius: var(--radius);
-            padding: 20px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            animation: slideIn 0.4s ease;
-            border: 1px solid rgba(220, 38, 38, 0.2);
-            position: relative;
-            overflow: hidden;
+        @keyframes icon-spin {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(15deg) scale(1.1); }
         }
 
-        .image-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(to right, transparent, var(--primary-red), transparent);
+        .panel-title h2 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 2rem;
+            color: var(--treasure-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
         }
 
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .image-item:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.2);
-            border-color: rgba(220, 38, 38, 0.4);
-        }
-
-        .image-preview {
-            width: 100%;
-            height: 160px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(220, 38, 38, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        .image-item:hover .image-preview {
-            transform: scale(1.02);
-        }
-
-        .image-link {
-            display: flex;
-            align-items: center;
-            background: rgba(153, 27, 27, 0.6);
-            border-radius: 8px;
-            padding: 10px 15px;
-            margin-bottom: 15px;
-            border: 1px solid rgba(220, 38, 38, 0.2);
-        }
-
-        .image-link input {
-            flex: 1;
-            border: none;
-            outline: none;
-            font-size: 0.9rem;
-            color: var(--text-color);
-            background: transparent;
-        }
-
-        .copy-btn {
-            background: transparent;
-            border: none;
-            color: var(--accent-red);
-            cursor: pointer;
-            font-size: 1rem;
-            transition: all 0.2s ease;
-            padding: 5px;
-            border-radius: 4px;
-        }
-
-        .copy-btn:hover {
-            background-color: rgba(239, 68, 68, 0.1);
-            color: var(--primary-red);
-        }
-
-        .actions {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 15px;
-        }
-
-        .actions button {
-            padding: 8px 15px;
-            font-size: 0.9rem;
-        }
-
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: linear-gradient(135deg, var(--primary-red), var(--secondary-red));
+        .crew-badge {
+            background: var(--wanted-red);
             color: white;
-            padding: 15px 20px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-family: 'Bangers', cursive;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 10px rgba(211, 47, 47, 0.5);
+        }
+
+        /* Input Area */
+        .input-container {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
             display: flex;
             align-items: center;
             gap: 10px;
-            transform: translateX(150%);
-            transition: transform 0.3s ease;
-            z-index: 1000;
-            border-left: 3px solid var(--accent-red);
-            min-width: 280px;
+            margin-bottom: 15px;
+            font-family: 'Russo One', sans-serif;
+            font-size: 1.1rem;
+            color: var(--treasure-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .notification.show {
-            transform: translateX(0);
+        .input-label::before {
+            content: '⚓';
+            font-size: 1.5rem;
+            animation: anchor-swing 2s ease-in-out infinite;
         }
 
-        .notification.error {
-            background: linear-gradient(135deg, var(--danger-color), #dc2626);
-            border-left-color: #ef4444;
+        @keyframes anchor-swing {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
         }
 
-        .notification.warning {
-            background: linear-gradient(135deg, var(--warning-color), #d97706);
-            border-left-color: #f59e0b;
-        }
-
-        .notification.success {
-            background: linear-gradient(135deg, var(--success-color), #059669);
-            border-left-color: #10b981;
-        }
-
-        .progress-bar {
-            height: 3px;
-            background-color: rgba(255, 255, 255, 0.3);
+        textarea {
+            width: 100%;
+            min-height: 400px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f4e4c1 0%, #e4d4b1 100%);
+            border: 4px solid var(--wood-dark);
             border-radius: 10px;
-            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: var(--wood-dark);
+            resize: vertical;
+            line-height: 1.8;
+            box-shadow: 
+                inset 0 5px 15px rgba(0, 0, 0, 0.2),
+                0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--treasure-gold);
+            box-shadow: 
+                inset 0 5px 15px rgba(0, 0, 0, 0.2),
+                0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        textarea::placeholder {
+            color: rgba(90, 45, 12, 0.5);
+        }
+
+        /* Status Log */
+        .status-log {
+            margin-top: 20px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #1e5a8e 0%, #0a2342 100%);
+            border: 3px solid var(--treasure-gold);
+            border-left-width: 8px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            animation: statusSlide 0.5s ease;
+        }
+
+        @keyframes statusSlide {
+            from { transform: translateX(-30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .status-compass {
+            font-size: 1.5rem;
+            animation: compass-rotate 4s linear infinite;
+        }
+
+        @keyframes compass-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-text {
+            font-family: 'Russo One', sans-serif;
+            font-size: 0.95rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-log.success {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            border-left-color: #4caf50;
+        }
+
+        .status-log.info {
+            background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+            border-left-color: #2196f3;
+        }
+
+        .status-log.error {
+            background: linear-gradient(135deg, #c62828 0%, #b71c1c 100%);
+            border-left-color: #f44336;
+        }
+
+        /* Stats - Berry System */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f4e4c1 0%, #d4c4a1 100%);
+            border: 4px solid var(--treasure-gold);
+            border-radius: 15px;
+            padding: 20px 15px;
+            text-align: center;
+            position: relative;
+            box-shadow: 
+                0 8px 20px rgba(0, 0, 0, 0.4),
+                inset 0 0 20px rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
             overflow: hidden;
         }
 
-        .progress {
-            height: 100%;
-            background-color: white;
-            width: 0%;
-            transition: width 0.3s ease;
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine-treasure 3s linear infinite;
         }
 
-        .hidden {
-            display: none;
+        @keyframes shine-treasure {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 12px 30px rgba(0, 0, 0, 0.5),
+                inset 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.3));
+        }
+
+        .stat-label {
+            font-family: 'Russo One', sans-serif;
+            font-size: 0.8rem;
+            color: var(--wood-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            color: var(--wanted-red);
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Action Button - Treasure Style */
+        .action-button {
+            width: 100%;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, var(--treasure-gold) 0%, #daa520 100%);
+            border: 5px solid var(--wood-dark);
+            border-radius: 50px;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            color: var(--wood-dark);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 10px 25px rgba(0, 0, 0, 0.4),
+                inset 0 -5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5);
+        }
+
+        .action-button::before {
+            content: '💎';
+            position: absolute;
+            left: 20px;
+            font-size: 2rem;
+            animation: gem-sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes gem-sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.3) rotate(180deg); opacity: 0.7; }
+        }
+
+        .action-button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.5),
+                inset 0 -5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .action-button:hover::after {
+            width: 300%;
+            height: 300%;
+        }
+
+        .action-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Table - Log Book Style */
+        .table-wrapper {
+            background: linear-gradient(135deg, #f4e4c1 0%, #e4d4b1 100%);
+            border: 5px solid var(--wood-dark);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 0 30px rgba(139, 69, 19, 0.2);
+        }
+
+        .table-container {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .table-container::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: var(--wood-brown);
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: var(--treasure-gold);
+            border-radius: 6px;
+            border: 2px solid var(--wood-brown);
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--ocean-dark) 0%, var(--ocean-blue) 100%);
+            color: var(--treasure-gold);
+            padding: 18px 15px;
+            text-align: left;
+            font-family: 'Russo One', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 3px solid var(--treasure-gold);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 2px dashed rgba(139, 69, 19, 0.3);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--wood-dark);
+            background: rgba(255, 255, 255, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        tr:nth-child(even) td {
+            background: rgba(244, 228, 193, 0.7);
+        }
+
+        tr:hover td {
+            background: rgba(255, 215, 0, 0.3);
+            transform: scale(1.01);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
         }
 
         .empty-state {
             text-align: center;
-            padding: 50px 20px;
-            color: #94a3b8;
-            grid-column: 1 / -1;
-        }
-
-        .empty-state i {
-            font-size: 4rem;
-            margin-bottom: 20px;
-            color: var(--accent-red);
-            opacity: 0.7;
-        }
-
-        .empty-state p {
+            padding: 60px 20px !important;
+            color: var(--wood-brown);
+            font-family: 'Russo One', sans-serif;
             font-size: 1.1rem;
-            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-        .new-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: linear-gradient(135deg, var(--gold-color), #f59e0b);
-            color: var(--darker-red);
-            padding: 5px 10px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            animation: pulse-badge 2s infinite;
-            z-index: 2;
-            box-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);
-        }
-
-        @keyframes pulse-badge {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-
-        .stats-container {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 30px;
-            gap: 20px;
-        }
-
-        .stat-card {
-            flex: 1;
-            background: linear-gradient(135deg, rgba(153, 27, 27, 0.8), rgba(127, 29, 29, 0.9));
-            border-radius: var(--radius);
-            padding: 20px;
-            text-align: center;
-            border: 1px solid rgba(220, 38, 38, 0.2);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
-        }
-
-        .stat-card i {
-            font-size: 2rem;
-            margin-bottom: 15px;
-            color: var(--primary-red);
-        }
-
-        .stat-card h3 {
-            font-size: 1.8rem;
-            margin-bottom: 5px;
-            color: var(--text-color);
-        }
-
-        .stat-card p {
-            color: #cbd5e1;
-            font-size: 0.9rem;
-        }
-
-        /* Logo GIF Styles */
-        .logo-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .logo-gif {
+        .empty-icon {
             width: 120px;
             height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--primary-red);
-            box-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
-            animation: logoGlow 3s infinite alternate;
+            margin: 0 auto 20px;
         }
 
-        @keyframes logoGlow {
-            0% { box-shadow: 0 0 20px rgba(220, 38, 38, 0.5); }
-            100% { box-shadow: 0 0 30px rgba(220, 38, 38, 0.8), 0 0 40px rgba(220, 38, 38, 0.6); }
+        .empty-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                transform: rotate(0deg);
+            }
         }
 
         @media (max-width: 768px) {
-            .image-list {
-                grid-template-columns: 1fr;
-            }
-            
-            .header h1 {
-                font-size: 1.8rem;
-            }
-            
-            .content {
-                padding: 20px;
-            }
-            
-            .uploaded-images-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 15px;
-            }
-            
-            .action-buttons {
-                width: 100%;
-                justify-content: space-between;
-            }
-            
-            .btn {
-                padding: 8px 16px;
-                font-size: 0.85rem;
-            }
-            
-            .upload-area {
+            body {
                 padding: 15px 10px;
             }
-            
-            .stats-container {
-                flex-direction: column;
+
+            .header h1 {
+                font-size: 2.5rem;
             }
-            
-            .logo-gif {
-                width: 100px;
-                height: 100px;
+
+            .wanted-banner {
+                grid-template-columns: 80px 1fr 80px;
+                gap: 10px;
+                padding: 10px 15px;
+            }
+
+            .wanted-banner .hat-left,
+            .wanted-banner .hat-right {
+                width: 70px;
+                height: 70px;
+            }
+
+            .wanted-banner .wanted-text {
+                font-size: 2rem;
+            }
+
+            .luffy-hat-pin {
+                width: 60px;
+                top: -30px;
+            }
+
+            .bounty-amount {
+                font-size: 1.8rem;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 10px 8px;
+                font-size: 0.75rem;
+            }
+
+            .corner-ornament {
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        /* Floating treasure */
+        .floating-treasure {
+            position: fixed;
+            font-size: 2rem;
+            z-index: 0;
+            opacity: 0.3;
+            animation: float-treasure 20s linear infinite;
+        }
+
+        @keyframes float-treasure {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
             }
         }
     </style>
 </head>
 <body>
-    <div class="fire-bg"></div>
-    <div class="stars" id="stars"></div>
-    
-    <div class="container">
-        <div class="header">
-            <!-- Logo GIF -->
-            <div class="logo-container">
-                <img src="https://i.ibb.co/mLfqtbq/bae76a778381.gif" alt="Logo PUNYA SASIT HAREN" class="logo-gif">
-            </div>
-            
-            <h1><i class="fas fa-fire header-icon"></i> PUNYA SASIT HAREN</h1>
-            <p>PENDEKAR TVTOTO</p>
-        </div>
-        
-        <div class="content">
-            <div class="stats-container">
-                <div class="stat-card">
-                    <i class="fas fa-images"></i>
-                    <h3 id="totalImages">0</h3>
-                    <p>Total Gambar</p>
-                </div>
-                <div class="stat-card">
-                    <i class="fas fa-clock"></i>
-                    <h3 id="todayUploads">0</h3>
-                    <p>Upload Hari Ini</p>
-                </div>
-                <div class="stat-card">
-                    <i class="fas fa-chart-line"></i>
-                    <h3 id="totalSize">0 MB</h3>
-                    <p>Total Ukuran</p>
-                </div>
-            </div>
-            
-            <!-- UPLOAD AREA DENGAN TEMA API -->
-            <div class="upload-area" id="uploadArea">
-                <i class="fas fa-fire"></i>
-                <h3>Upload Gambar</h3>
-                <p>Seret gambar atau klik untuk memilih file</p>
-                <div class="paste-info">
-                    <i class="fas fa-paste"></i> Ctrl+V untuk paste gambar
-                </div>
-                <button class="btn" id="browseBtn">
-                    <i class="fas fa-folder-open"></i> Pilih File
-                </button>
-                <input type="file" id="fileInput" multiple accept="image/*" class="hidden">
-            </div>
-            
-            <div class="uploaded-images" id="uploadedImages">
-                <div class="uploaded-images-header">
-                    <h2><i class="fas fa-images"></i> Gambar Uploaded</h2>
-                    <div class="action-buttons">
-                        <button class="btn btn-gold" id="copyAllBtn">
-                            <i class="fas fa-copy"></i> Salin Semua
-                        </button>
-                        <button class="btn btn-danger" id="deleteAllBtn">
-                            <i class="fas fa-trash"></i> Hapus Semua
-                        </button>
-                    </div>
-                </div>
-                <div class="image-list" id="imageList">
-                    <div class="empty-state" id="emptyState">
-                        <i class="fas fa-image"></i>
-                        <p>Belum ada gambar yang diupload</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- Ocean Background -->
+    <div class="ocean-bg">
+        <div class="wave"></div>
+        <div class="wave"></div>
     </div>
-    
-    <div class="notification" id="notification">
-        <i class="fas fa-check-circle"></i>
-        <span id="notificationText">Link berhasil disalin!</span>
-        <div class="progress-bar">
-            <div class="progress" id="notificationProgress"></div>
+
+    <!-- Clouds -->
+    <div class="clouds">
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+    </div>
+
+    <!-- Floating Treasures -->
+    <div class="floating-treasure" style="left: 10%; animation-delay: 0s;">💰</div>
+    <div class="floating-treasure" style="left: 30%; animation-delay: 5s;">💎</div>
+    <div class="floating-treasure" style="left: 50%; animation-delay: 10s;">🏴‍☠️</div>
+    <div class="floating-treasure" style="left: 70%; animation-delay: 15s;">⚓</div>
+    <div class="floating-treasure" style="left: 90%; animation-delay: 3s;">🗺️</div>
+
+    <div class="container">
+        <!-- Header - Wanted Poster Style -->
+        <div class="header">
+            <!-- Luffy Hat Pin -->
+            <div class="luffy-hat-pin">
+                <img src="https://cdn.areabermain.club/assets/cdn/az1/2025/12/30/20251230/6d6cb9137afa39a4d7a52b4ff8af033a/one-piece-hat-luffy-hat.gif" alt="Luffy Hat">
+            </div>
+
+            <!-- Wanted Banner with Hats -->
+            <div class="wanted-banner">
+                <div class="hat-left">
+                    <img src="https://cdn.areabermain.club/assets/cdn/az1/2025/12/30/20251230/4baa50c23c40701ae22e5cc09dce63a7/acehat-one-piece-ace-hat.gif" alt="Ace Hat">
+                </div>
+                <div class="wanted-text">WANTED</div>
+                <div class="hat-right">
+                    <img src="https://cdn.areabermain.club/assets/cdn/az1/2025/12/30/20251230/d71fe71f6413066c7e76b9a17d1cbec4/sabohat-sabo-hat.gif" alt="Sabo Hat">
+                </div>
+            </div>
+
+            <div class="header-content">
+                <div class="jolly-roger">
+                    <img src="https://cdn.areabermain.club/assets/cdn/az1/2025/12/30/20251230/05f2a433549b885f4e510a8e1e97e077/one-piece-pixel.gif" alt="One Piece">
+                </div>
+                <h1>BANK PROCESSOR</h1>
+                <div class="bounty-amount">999,999,999</div>
+                <div class="header-subtitle">Grand Line Data Processing System</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Input Panel - Treasure Map -->
+            <div class="panel">
+                <!-- UPDATED: Corner Ornaments with Images -->
+                <div class="corner-ornament tl">
+                    <img src="https://i.postimg.cc/G4n6YStW/download-(8).png" alt="Corner TL">
+                </div>
+                <div class="corner-ornament tr">
+                    <img src="https://i.postimg.cc/k2PL8hGk/download-(10).png" alt="Corner TR">
+                </div>
+                <div class="corner-ornament bl">
+                    <img src="https://i.postimg.cc/crRFq14s/download-(11).png" alt="Corner BL">
+                </div>
+                <div class="corner-ornament br">
+                    <img src="https://i.postimg.cc/vcr0R8H8/download-(12).png" alt="Corner BR">
+                </div>
+
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <div class="panel-icon">🗺️</div>
+                        <h2>Crew Data Log</h2>
+                    </div>
+                    <div class="crew-badge">EAST BLUE</div>
+                </div>
+
+                <div class="input-container">
+                    <div class="input-label">Navigation Data</div>
+                    <textarea id="dataInput" placeholder="// Masukkan data dengan FORMAT BEBAS - Semua format bisa dibaca!
+
+=== FORMAT 1 (Standar) ===
+Info : Nanastoto
+Perihal : Pengembalian Dana
+Dari Situs : Tvtoto
+
+Bank BCA ( BERSIH )
+Nama Rekening : JOHN DOE
+Nomor Rekening : 1234567890
+Nominal : Rp 100,000,000
+
+=== FORMAT 2 (Tanpa titik dua) ===
+Info Nanastoto
+Keterangan Pengembalian Dana
+
+BCA
+JOHN DOE
+1234567890
+100000000
+
+=== FORMAT 3 (Dengan label) ===
+Nama Bank: MANDIRI
+Nama: RIA AGUSTINA
+No Rekening: 903687844088
+Jumlah: 50,000,000
+
+=== FORMAT 4 (Campuran) ===
+Bank DANAMON (BERSIH)
+RIA AGUSTINA
+903687844088
+Nominal: 50000000
+
+Dan berbagai format lainnya!"></textarea>
+                </div>
+
+                <div class="status-log info" id="statusLog" style="display: none;">
+                    <div class="status-compass">🧭</div>
+                    <div class="status-text" id="statusText">READY TO SAIL</div>
+                </div>
+            </div>
+
+            <!-- Output Panel - Treasure Chest -->
+            <div class="panel">
+                <!-- UPDATED: Corner Ornaments with Different Images for Treasure Log -->
+                <div class="corner-ornament tl">
+                    <img src="https://i.postimg.cc/9zQryJsX/download-(13).png" alt="Corner TL">
+                </div>
+                <div class="corner-ornament tr">
+                    <img src="https://i.postimg.cc/6TpyCYFW/download-(14).png" alt="Corner TR">
+                </div>
+                <div class="corner-ornament bl">
+                    <img src="https://i.postimg.cc/Qtj9X8SH/download-(16).png" alt="Corner BL">
+                </div>
+                <div class="corner-ornament br">
+                    <img src="https://i.postimg.cc/JtzGjPSz/download-(16).png" alt="Corner BR">
+                </div>
+
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <div class="panel-icon">💰</div>
+                        <h2>Treasure Log</h2>
+                    </div>
+                    <div class="crew-badge">GRAND LINE</div>
+                </div>
+
+                <div class="stats-container" id="statsContainer" style="display: none;">
+                    <div class="stat-card">
+                        <div class="stat-icon">📜</div>
+                        <div class="stat-label">Total Quests</div>
+                        <div class="stat-value" id="statTotal">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏦</div>
+                        <div class="stat-label">Crew Members</div>
+                        <div class="stat-value" id="statBanks">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💎</div>
+                        <div class="stat-label">Total Berry</div>
+                        <div class="stat-value" id="statAmount">0</div>
+                    </div>
+                </div>
+
+                <button class="action-button" onclick="copyAllData()">
+                    Claim All Treasure
+                </button>
+
+                <div class="table-wrapper">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>🏦 Bank</th>
+                                    <th>🔢 Account No.</th>
+                                    <th>👤 Pirate Name</th>
+                                    <th>📝 Quest</th>
+                                    <th>💰 Nominal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultBody">
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        <div class="empty-icon">
+                                            <img src="https://cdn.areabermain.club/assets/cdn/az1/2025/12/30/20251230/0db3533a8811bee0edcdba6afa7a8c83/e.gif" alt="One Piece">
+                                        </div>
+                                        <div>No Treasure Found Yet!</div>
+                                        <div style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">Start Your Adventure Above</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const uploadArea = document.getElementById('uploadArea');
-            const fileInput = document.getElementById('fileInput');
-            const browseBtn = document.getElementById('browseBtn');
-            const imageList = document.getElementById('imageList');
-            const emptyState = document.getElementById('emptyState');
-            const notification = document.getElementById('notification');
-            const notificationText = document.getElementById('notificationText');
-            const notificationProgress = document.getElementById('notificationProgress');
-            const copyAllBtn = document.getElementById('copyAllBtn');
-            const deleteAllBtn = document.getElementById('deleteAllBtn');
-            const totalImages = document.getElementById('totalImages');
-            const todayUploads = document.getElementById('todayUploads');
-            const totalSize = document.getElementById('totalSize');
-            const starsContainer = document.getElementById('stars');
+        let processedData = [];
+
+        function showStatus(message, type = 'info') {
+            const statusLog = document.getElementById('statusLog');
+            const statusText = document.getElementById('statusText');
             
-            let uploadedImages = [];
-            const apiKey = '039d0b82abe696c78a2f6fd7f57bfdf2';
+            statusLog.className = `status-log ${type}`;
+            statusText.textContent = message;
+            statusLog.style.display = 'flex';
             
-            // Membuat efek bintang
-            createStars();
+            setTimeout(() => {
+                statusLog.style.display = 'none';
+            }, 5000);
+        }
+
+        function splitNominal(nominal) {
+            const splits = [];
+            let chunkSize = 25000000;
             
-            loadImagesFromStorage();
-            updateStats();
-            
-            browseBtn.addEventListener('click', () => fileInput.click());
-            
-            uploadArea.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                uploadArea.classList.add('active');
-            });
-            
-            uploadArea.addEventListener('dragleave', () => {
-                uploadArea.classList.remove('active');
-            });
-            
-            uploadArea.addEventListener('drop', (e) => {
-                e.preventDefault();
-                uploadArea.classList.remove('active');
-                handleFiles(e.dataTransfer.files);
-            });
-            
-            fileInput.addEventListener('change', () => {
-                handleFiles(fileInput.files);
-            });
-            
-            document.addEventListener('paste', (e) => {
-                const items = e.clipboardData.items;
-                for (let i = 0; i < items.length; i++) {
-                    if (items[i].type.indexOf('image') !== -1) {
-                        const file = items[i].getAsFile();
-                        if (file) {
-                            handleFiles([file]);
-                            break;
-                        }
-                    }
-                }
-            });
-            
-            copyAllBtn.addEventListener('click', copyAllLinks);
-            deleteAllBtn.addEventListener('click', deleteAllImages);
-            
-            function createStars() {
-                const starCount = 100;
-                for (let i = 0; i < starCount; i++) {
-                    const star = document.createElement('div');
-                    star.classList.add('star');
-                    
-                    // Random position
-                    star.style.left = `${Math.random() * 100}%`;
-                    star.style.top = `${Math.random() * 100}%`;
-                    
-                    // Random size
-                    const size = Math.random() * 3;
-                    star.style.width = `${size}px`;
-                    star.style.height = `${size}px`;
-                    
-                    // Random opacity
-                    star.style.opacity = Math.random() * 0.7 + 0.3;
-                    
-                    // Random animation delay
-                    star.style.animationDelay = `${Math.random() * 5}s`;
-                    
-                    starsContainer.appendChild(star);
-                }
+            const specialAmounts = [100000000, 150000000, 200000000, 250000000];
+            if (specialAmounts.includes(nominal)) {
+                chunkSize = 39000000;
             }
             
-            function loadImagesFromStorage() {
-                const storedImages = localStorage.getItem('uploadedImages');
-                if (storedImages) {
-                    uploadedImages = JSON.parse(storedImages);
-                    updateImageList();
-                }
-            }
+            let remaining = nominal;
             
-            function saveImagesToStorage() {
-                localStorage.setItem('uploadedImages', JSON.stringify(uploadedImages));
-            }
-            
-            function updateStats() {
-                totalImages.textContent = uploadedImages.length;
-                
-                const today = new Date().toDateString();
-                const todayCount = uploadedImages.filter(img => {
-                    const imgDate = new Date(img.timestamp).toDateString();
-                    return imgDate === today;
-                }).length;
-                todayUploads.textContent = todayCount;
-                
-                // Simulasi perhitungan ukuran total (dalam MB)
-                const totalSizeMB = (uploadedImages.length * 0.5).toFixed(1);
-                totalSize.textContent = totalSizeMB + ' MB';
-            }
-            
-            function handleFiles(files) {
-                for (let i = 0; i < files.length; i++) {
-                    const file = files[i];
-                    if (!file.type.match('image.*')) {
-                        showNotification('Hanya file gambar yang diizinkan', 'error');
-                        continue;
-                    }
-                    
-                    const reader = new FileReader();
-                    reader.onload = (function(file) {
-                        return function(e) {
-                            uploadToImgBB(file, e.target.result);
-                        };
-                    })(file);
-                    reader.readAsDataURL(file);
-                }
-                fileInput.value = '';
-            }
-            
-            function uploadToImgBB(file, dataUrl) {
-                const tempId = 'temp-' + Date.now();
-                addTempImage(tempId, file.name, dataUrl);
-                
-                const formData = new FormData();
-                formData.append('image', dataUrl.split(',')[1]);
-                
-                fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        removeTempImage(tempId);
-                        uploadedImages.unshift({
-                            id: data.data.id,
-                            name: file.name,
-                            preview: data.data.url,
-                            link: data.data.url,
-                            deleteUrl: data.data.delete_url,
-                            timestamp: Date.now(),
-                            isNew: true
-                        });
-                        saveImagesToStorage();
-                        updateImageList();
-                        updateStats();
-                        showNotification('Gambar berhasil diupload!', 'success');
-                        
-                        setTimeout(() => {
-                            const index = uploadedImages.findIndex(img => img.id === data.data.id);
-                            if (index !== -1) {
-                                uploadedImages[index].isNew = false;
-                                saveImagesToStorage();
-                                updateImageList();
-                            }
-                        }, 5000);
-                    } else {
-                        removeTempImage(tempId);
-                        showNotification('Upload gagal: ' + data.error.message, 'error');
-                    }
-                })
-                .catch(error => {
-                    removeTempImage(tempId);
-                    showNotification('Error saat upload gambar', 'error');
-                });
-            }
-            
-            function addTempImage(id, name, preview) {
-                const tempItem = document.createElement('div');
-                tempItem.className = 'image-item';
-                tempItem.id = id;
-                tempItem.innerHTML = `
-                    <img src="${preview}" alt="${name}" class="image-preview" style="opacity:0.7">
-                    <div class="image-link">
-                        <input type="text" value="Mengupload..." readonly style="color:#94a3b8">
-                        <button class="copy-btn" disabled>
-                            <i class="fas fa-copy"></i>
-                        </button>
-                    </div>
-                    <div class="actions">
-                        <button class="btn btn-secondary" disabled>
-                            <i class="fas fa-eye"></i> Lihat
-                        </button>
-                        <button class="btn btn-danger" disabled>
-                            <i class="fas fa-trash"></i> Hapus
-                        </button>
-                    </div>
-                `;
-                
-                if (uploadedImages.length === 0) {
-                    emptyState.style.display = 'none';
-                }
-                imageList.insertBefore(tempItem, imageList.firstChild);
-            }
-            
-            function removeTempImage(id) {
-                const tempElement = document.getElementById(id);
-                if (tempElement) {
-                    tempElement.remove();
-                }
-            }
-            
-            function updateImageList() {
-                imageList.innerHTML = '';
-                
-                if (uploadedImages.length === 0) {
-                    emptyState.style.display = 'block';
-                    imageList.appendChild(emptyState);
-                    return;
-                }
-                
-                emptyState.style.display = 'none';
-                uploadedImages.sort((a, b) => b.timestamp - a.timestamp);
-                
-                uploadedImages.forEach(image => {
-                    const imageItem = document.createElement('div');
-                    imageItem.className = 'image-item';
-                    imageItem.style.position = 'relative';
-                    
-                    let newBadge = '';
-                    if (image.isNew) {
-                        newBadge = '<div class="new-badge">BARU</div>';
-                    }
-                    
-                    imageItem.innerHTML = `
-                        ${newBadge}
-                        <img src="${image.preview}" alt="${image.name}" class="image-preview">
-                        <div class="image-link">
-                            <input type="text" value="${image.link}" readonly>
-                            <button class="copy-btn" data-link="${image.link}">
-                                <i class="fas fa-copy"></i>
-                            </button>
-                        </div>
-                        <div class="actions">
-                            <button class="btn btn-secondary" onclick="window.open('${image.link}', '_blank')">
-                                <i class="fas fa-eye"></i> Lihat
-                            </button>
-                            <button class="btn btn-danger" data-id="${image.id}">
-                                <i class="fas fa-trash"></i> Hapus
-                            </button>
-                        </div>
-                    `;
-                    
-                    imageList.appendChild(imageItem);
-                });
-                
-                document.querySelectorAll('.copy-btn').forEach(button => {
-                    button.addEventListener('click', function() {
-                        const link = this.getAttribute('data-link');
-                        copyToClipboard(link);
-                        showNotification('Link berhasil disalin!', 'success');
-                    });
-                });
-                
-                document.querySelectorAll('.btn-danger').forEach(button => {
-                    button.addEventListener('click', function() {
-                        const id = this.getAttribute('data-id');
-                        deleteImage(id);
-                    });
-                });
-            }
-            
-            function deleteImage(id) {
-                uploadedImages = uploadedImages.filter(image => image.id !== id);
-                saveImagesToStorage();
-                updateImageList();
-                updateStats();
-                showNotification('Gambar berhasil dihapus', 'success');
-            }
-            
-            function deleteAllImages() {
-                if (uploadedImages.length === 0) {
-                    showNotification('Tidak ada gambar untuk dihapus', 'warning');
-                    return;
-                }
-                
-                if (confirm(`Hapus semua ${uploadedImages.length} gambar?`)) {
-                    uploadedImages = [];
-                    saveImagesToStorage();
-                    updateImageList();
-                    updateStats();
-                    showNotification('Semua gambar berhasil dihapus', 'success');
-                }
-            }
-            
-            function copyAllLinks() {
-                if (uploadedImages.length === 0) {
-                    showNotification('Tidak ada gambar untuk disalin', 'warning');
-                    return;
-                }
-                
-                const allLinks = uploadedImages.map(image => image.link).join('\n');
-                copyToClipboard(allLinks);
-                showNotification(`${uploadedImages.length} link berhasil disalin!`, 'success');
-            }
-            
-            function copyToClipboard(text) {
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textarea);
-            }
-            
-            function showNotification(message, type = 'success') {
-                notificationText.textContent = message;
-                
-                if (type === 'error') {
-                    notification.className = 'notification error show';
-                } else if (type === 'warning') {
-                    notification.className = 'notification warning show';
+            while (remaining > 0) {
+                if (remaining >= chunkSize) {
+                    splits.push(chunkSize);
+                    remaining -= chunkSize;
                 } else {
-                    notification.className = 'notification success show';
+                    splits.push(remaining);
+                    remaining = 0;
+                }
+            }
+            
+            return splits;
+        }
+
+        function formatCurrency(amount) {
+            return amount.toLocaleString('en-US');
+        }
+
+        function formatCurrencyShort(amount) {
+            if (amount >= 1000000000) {
+                return (amount / 1000000000).toFixed(1) + 'B';
+            }
+            if (amount >= 1000000) {
+                return (amount / 1000000).toFixed(1) + 'M';
+            }
+            return amount.toLocaleString('en-US');
+        }
+
+        function parseNominal(nominalStr) {
+            const cleanStr = nominalStr.replace(/[^\d]/g, '');
+            return parseInt(cleanStr) || 0;
+        }
+
+        function extractBankName(bankStr) {
+            // Clean the string: remove asterisks, extra spaces
+            let cleanStr = bankStr.replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+            
+            // Remove common prefixes (including TYPE BANK)
+            cleanStr = cleanStr.replace(/^(TYPE\s+BANK|JENIS\s+BANK|NAMA\s+BANK|BANK|KAS)\s*:?\s*/i, '');
+            
+            // Remove status indicators in parentheses
+            cleanStr = cleanStr.replace(/\(\s*(KAS\s+)?(BE\s*RSIH|BERSIH|KO\s*TOR|KOTOR|BESAR)\s*\)/gi, '');
+            
+            // Remove status keywords without parentheses
+            cleanStr = cleanStr.replace(/\b(KAS|BESAR|BERSIH|KOTOR)\b/gi, '').replace(/\s+/g, ' ').trim();
+            
+            const bankNames = {
+                'MANDIRI': 'MANDIRI',
+                'BNI': 'BNI',
+                'BRI': 'BRI', 
+                'BCA': 'BCA',
+                'DANAMON': 'DANAMON',
+                'CIMB': 'CIMB',
+                'PERMATA': 'PERMATA',
+                'OCBC': 'OCBC',
+                'PANIN': 'PANIN',
+                'BSI': 'BSI',
+                'SINARMAS': 'SINARMAS',
+                'BTN': 'BTN',
+                'MEGA': 'MEGA',
+                'NIAGA': 'NIAGA',
+                'BUKOPIN': 'BUKOPIN',
+                'SEABANK': 'SEABANK',
+                'JAGO': 'JAGO',
+                'NEO': 'NEO',
+                'JENIUS': 'JENIUS',
+                'BII': 'BII',
+                'MAYBANK': 'MAYBANK',
+                'UOB': 'UOB',
+                'HSBC': 'HSBC',
+                'CITIBANK': 'CITIBANK',
+                'STANDARD CHARTERED': 'SCB',
+                'COMMONWEALTH': 'COMMONWEALTH',
+                'ANZ': 'ANZ',
+                'BANK JATIM': 'BANK JATIM',
+                'BANK JATENG': 'BANK JATENG',
+                'BANK DKI': 'BANK DKI',
+                'BJB': 'BJB',
+                'BPD': 'BPD',
+                'MUAMALAT': 'MUAMALAT',
+                'SYARIAH': 'BSI',
+                'MBNI': 'MBNI',
+                'IBBIZ': 'IBBIZ',
+                'GOPAY': 'GOPAY',
+                'OVO': 'OVO',
+                'DANA': 'DANA',
+                'LINKAJA': 'LINKAJA',
+                'SHOPEEPAY': 'SHOPEEPAY'
+            };
+            
+            const upperBank = cleanStr.toUpperCase();
+            
+            // Try exact match first
+            for (const [key, value] of Object.entries(bankNames)) {
+                if (upperBank.includes(key)) {
+                    return value;
+                }
+            }
+            
+            // If not found, try to extract first capitalized word sequence
+            const match = cleanStr.match(/[A-Z]{2,}[A-Z\s]*/);
+            if (match) {
+                return match[0].trim();
+            }
+            
+            return 'UNKNOWN';
+        }
+
+        function processData(inputText) {
+            console.log('=== PROCESSING DATA ===');
+            console.log('Input length:', inputText.length);
+            
+            const lines = inputText.split('\n').map(line => line.trim()).filter(line => line);
+            console.log('Total lines:', lines.length);
+            
+            const results = [];
+            let infoSection = {};
+            const entries = [];
+            let currentEntry = {};
+            
+            // Bank names list
+            const BANK_NAMES = ['MANDIRI', 'BNI', 'BRI', 'BCA', 'DANAMON', 'CIMB', 'PERMATA', 
+                               'OCBC', 'PANIN', 'BSI', 'SINARMAS', 'BTN', 'MEGA', 'NIAGA', 
+                               'BUKOPIN', 'SEABANK', 'JAGO', 'NEO', 'JENIUS', 'BII', 'MAYBANK',
+                               'UOB', 'HSBC', 'CITIBANK', 'STANDARD CHARTERED', 'COMMONWEALTH',
+                               'ANZ', 'JATIM', 'JATENG', 'DKI', 'BJB', 'BPD', 'MUAMALAT',
+                               'SYARIAH', 'MBNI', 'IBBIZ', 'GOPAY', 'OVO', 'DANA', 'LINKAJA', 'SHOPEEPAY'];
+            
+            // Helper: Check if line contains bank name
+            function containsBankName(line) {
+                const upperLine = line.toUpperCase();
+                return BANK_NAMES.some(bank => upperLine.includes(bank));
+            }
+            
+            // SUPER FLEXIBLE: Detect field type dari ANY format
+            function detectFieldType(line) {
+                // Clean: remove asterisks, normalize spaces
+                const cleanLine = line.replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+                const upperLine = cleanLine.toUpperCase();
+                
+                // Skip @ lines
+                if (line.match(/^@/)) return { type: 'skip' };
+                
+                // INFO keywords - very loose matching
+                if (upperLine.match(/^INFO/i)) {
+                    return { type: 'info', value: cleanLine.replace(/^INFO\s*:?\s*/i, '').trim() };
                 }
                 
-                notificationProgress.style.width = '100%';
+                // PERIHAL keywords - berbagai variasi
+                if (upperLine.match(/^(PERIHAL|KETERANGAN|PRIHAL|SUBJECT)/i)) {
+                    return { type: 'perihal', value: cleanLine.replace(/^(PERIHAL|KETERANGAN|PRIHAL|SUBJECT)\s*:?\s*/i, '').trim() };
+                }
                 
-                setTimeout(() => {
-                    notification.classList.remove('show');
-                    setTimeout(() => {
-                        notificationProgress.style.width = '0%';
-                    }, 300);
-                }, 3000);
+                // DARI SITUS keywords
+                if (upperLine.match(/^(DARI|SITUS|FROM|SITE)/i) && upperLine.match(/(SITUS|SITE)/i)) {
+                    return { type: 'dari_situs', value: cleanLine.replace(/^(DARI\s*)?(SITUS|SITE)\s*:?\s*/i, '').replace(/@/g, '').trim() };
+                }
+                
+                // QRIS / EMAIL FORMAT DETECTION
+                if (upperLine.match(/^(SALDO\s+)?QRIS/i)) {
+                    return { type: 'qris_account', value: cleanLine };
+                }
+                
+                if (upperLine.match(/^(ACCOUNT|EMAIL)\s*:/i)) {
+                    return { type: 'qris_account', value: cleanLine.replace(/^(ACCOUNT|EMAIL)\s*:?\s*/i, '').trim() };
+                }
+                
+                // BANK detection - SUPER FLEXIBLE
+                // Pattern 1: TYPE BANK (NEW!)
+                if (upperLine.match(/^TYPE\s+BANK/i) || upperLine.match(/^JENIS\s+BANK/i)) {
+                    return { type: 'bank', value: extractBankName(cleanLine) };
+                }
+                
+                // Pattern 2: Kata "BANK" atau "Nama Bank" di awal
+                if (upperLine.match(/^(JENIS\s*)?BANK/i) || upperLine.match(/^NAMA\s*BANK/i)) {
+                    return { type: 'bank', value: extractBankName(cleanLine) };
+                }
+                
+                // Pattern 3: KAS BERSIH/KOTOR pattern (standalone or with bank)
+                if (upperLine.match(/^KAS\s+(BESAR\s+)?(BERSIH|KOTOR)/i)) {
+                    // Check if next line might be bank name
+                    return { type: 'bank', value: extractBankName(cleanLine) };
+                }
+                
+                // Pattern 4: Bank name + (BERSIH/KOTOR/KAS)
+                if (containsBankName(cleanLine)) {
+                    if (upperLine.match(/\(\s*(KAS\s+)?(BE\s*RSIH|BERSIH|KO\s*TOR|KOTOR)\s*\)/i) ||
+                        upperLine.match(/(KAS\s+)?(BERSIH|KOTOR|BESAR)/i)) {
+                        return { type: 'bank', value: extractBankName(cleanLine) };
+                    }
+                }
+                
+                // Pattern 5: Direct bank name at start (BCA, MANDIRI, etc)
+                const directBankMatch = upperLine.match(/^(BCA|MANDIRI|BNI|BRI|DANAMON|CIMB|PERMATA|OCBC|PANIN|BSI|SINARMAS|BTN|MEGA|NIAGA|BUKOPIN|SEABANK|JAGO|NEO|JENIUS|MBNI|IBBIZ)/i);
+                if (directBankMatch && (upperLine.match(/[\(\n]/) || upperLine.length < 20)) {
+                    return { type: 'bank', value: extractBankName(cleanLine) };
+                }
+                
+                // NAMA REKENING detection - SUPER FLEXIBLE
+                // Support: NAMA REKENING, NAMA REK, Nama Rek, NAMA, dll
+                if (upperLine.match(/^NAMA(\s+(REKENING|REK|PENERIMA|PEMILIK|ACCOUNT))?(\s*:|$)/i) && 
+                    !upperLine.match(/NAMA\s*BANK/i)) {
+                    const value = cleanLine.split(/:\s*/);
+                    if (value.length > 1) {
+                        return { type: 'nama', value: value.slice(1).join(':').trim() };
+                    } else {
+                        return { type: 'nama', value: cleanLine.replace(/^NAMA(\s+(REKENING|REK|PENERIMA|PEMILIK|ACCOUNT))?\s*:?\s*/i, '').trim() };
+                    }
+                }
+                
+                // NOMOR REKENING detection - SUPER FLEXIBLE (including "Rek", "NO REK")
+                // Support: NOMOR REKENING, NO REKENING, NO REK, NOMOR REK, Rek, dll
+                if (upperLine.match(/^(NOMOR|NO\.?|NUMBER|NOMER|NUM|REK)(\s+(REKENING|REK|ACCOUNT))?(\s*:|$)/i) && 
+                    !upperLine.match(/NAMA/i)) {
+                    const value = cleanLine.split(/:\s*/);
+                    if (value.length > 1) {
+                        return { type: 'nomor', value: value.slice(1).join(':').trim() };
+                    } else {
+                        return { type: 'nomor', value: cleanLine.replace(/^(NOMOR|NO\.?|NUMBER|NOMER|NUM|REK)(\s+(REKENING|REK|ACCOUNT))?\s*:?\s*/i, '').trim() };
+                    }
+                }
+                
+                // NOMINAL detection - SUPER FLEXIBLE
+                if (upperLine.match(/^(NOMINAL|RP\.?|JUMLAH|AMOUNT|TOTAL|NILAI)(\s*:|$)/i)) {
+                    const value = cleanLine.split(/:\s*/);
+                    let nominalStr = '';
+                    if (value.length > 1) {
+                        nominalStr = value.slice(1).join(':').trim();
+                    } else {
+                        nominalStr = cleanLine.replace(/^(NOMINAL|RP\.?|JUMLAH|AMOUNT|TOTAL|NILAI)\s*:?\s*/i, '').trim();
+                    }
+                    return { type: 'nominal', value: parseNominal(nominalStr) };
+                }
+                
+                // Standalone NUMBER (10+ digits) - likely account number
+                if (line.match(/^\d{10,}$/)) {
+                    return { type: 'standalone_number', value: line };
+                }
+                
+                // Standalone NAME (capitalized text, no bank names)
+                if (line.match(/^[A-Z][A-Za-z\s\.]{2,}$/) && 
+                    !containsBankName(line) && 
+                    !upperLine.match(/BERSIH|KOTOR|KAS/)) {
+                    return { type: 'standalone_name', value: line };
+                }
+                
+                return { type: 'unknown' };
             }
+            
+            // MAIN PARSING LOOP - Using intelligent field detection
+            let lastLine = null;
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                const detected = detectFieldType(line);
+                
+                console.log(`Line ${i}: "${line}" → ${detected.type}`);
+                
+                switch (detected.type) {
+                    case 'skip':
+                        console.log('  → Skipping');
+                        break;
+                        
+                    case 'info':
+                        infoSection.info = detected.value;
+                        console.log('  → Info:', detected.value);
+                        break;
+                        
+                    case 'perihal':
+                        infoSection.perihal = detected.value;
+                        console.log('  → Perihal:', detected.value);
+                        break;
+                        
+                    case 'dari_situs':
+                        infoSection.dariSitus = detected.value;
+                        console.log('  → Dari Situs:', detected.value);
+                        break;
+                        
+                    case 'qris_account':
+                        // QRIS format - treat as bank with email/account
+                        if (Object.keys(currentEntry).length > 0 && currentEntry.bank) {
+                            console.log('  → Saving previous entry:', currentEntry);
+                            entries.push({...currentEntry});
+                        }
+                        currentEntry = { bank: 'QRIS', nomorRekening: detected.value };
+                        console.log('  → QRIS Account:', detected.value);
+                        break;
+                        
+                    case 'bank':
+                        // Save previous entry if exists
+                        if (Object.keys(currentEntry).length > 0 && currentEntry.bank) {
+                            console.log('  → Saving previous entry:', currentEntry);
+                            entries.push({...currentEntry});
+                        }
+                        
+                        // Check if previous line was "KAS BERSIH/KOTOR" - multi-line bank format
+                        if (lastLine && lastLine.match(/^KAS\s+(BERSIH|KOTOR)$/i)) {
+                            const status = lastLine.match(/(BERSIH|KOTOR)/i)[0];
+                            currentEntry = { bank: detected.value + ' (' + status + ')' };
+                            console.log('  → Multi-line Bank:', currentEntry.bank);
+                        } else {
+                            currentEntry = { bank: detected.value };
+                            console.log('  → New Bank:', detected.value);
+                        }
+                        break;
+                        
+                    case 'nama':
+                        currentEntry.namaRekening = detected.value;
+                        console.log('  → Nama:', detected.value);
+                        break;
+                        
+                    case 'nomor':
+                        currentEntry.nomorRekening = detected.value;
+                        console.log('  → Nomor:', detected.value);
+                        break;
+                        
+                    case 'nominal':
+                        currentEntry.nominal = detected.value;
+                        console.log('  → Nominal:', detected.value);
+                        
+                        // Auto-save after nominal detected
+                        if (currentEntry.bank) {
+                            console.log('  → Auto-saving entry with nominal');
+                            entries.push({...currentEntry});
+                            currentEntry = {};
+                        }
+                        break;
+                        
+                    case 'standalone_number':
+                        // Smart assignment: if no nomor yet, assign it
+                        if (!currentEntry.nomorRekening && currentEntry.bank) {
+                            currentEntry.nomorRekening = detected.value;
+                            console.log('  → Auto-detected Nomor (standalone):', detected.value);
+                        }
+                        break;
+                        
+                    case 'standalone_name':
+                        // Smart assignment: if bank exists but no name yet
+                        if (!currentEntry.namaRekening && currentEntry.bank) {
+                            currentEntry.namaRekening = detected.value;
+                            console.log('  → Auto-detected Nama (standalone):', detected.value);
+                        }
+                        break;
+                }
+                
+                // Remember last line for multi-line format detection
+                lastLine = line;
+            }
+            
+            // Save last entry if exists
+            if (Object.keys(currentEntry).length > 0 && currentEntry.bank) {
+                console.log('Saving final entry:', currentEntry);
+                entries.push(currentEntry);
+            }
+            
+            console.log('Total entries found:', entries.length);
+            console.log('Entries:', entries);
+            
+            // Process entries
+            entries.forEach((entry, index) => {
+                console.log(`Processing entry ${index}:`, entry);
+                
+                if (entry.nominal > 0 && entry.bank && entry.nomorRekening && entry.namaRekening) {
+                    const splits = splitNominal(entry.nominal);
+                    const keterangan = `${infoSection.perihal || 'Transfer'} ke ${infoSection.info || 'Unknown'}`;
+                    
+                    console.log(`  → Creating ${splits.length} splits`);
+                    
+                    splits.forEach(splitAmount => {
+                        results.push({
+                            bank: entry.bank,
+                            nomorRekening: entry.nomorRekening,
+                            namaRekening: entry.namaRekening,
+                            keterangan: keterangan,
+                            nominal: splitAmount
+                        });
+                    });
+                } else {
+                    console.log('  → Entry incomplete, skipping:', {
+                        hasNominal: entry.nominal > 0,
+                        hasBank: !!entry.bank,
+                        hasNomor: !!entry.nomorRekening,
+                        hasNama: !!entry.namaRekening
+                    });
+                }
+            });
+            
+            console.log('Final results:', results.length, 'records');
+            console.log('=== END PROCESSING ===');
+            
+            return results;
+        }
+
+        function updateStats(data) {
+            const statsContainer = document.getElementById('statsContainer');
+            
+            if (data.length === 0) {
+                statsContainer.style.display = 'none';
+                return;
+            }
+
+            statsContainer.style.display = 'grid';
+            
+            const totalTransactions = data.length;
+            const uniqueBanks = new Set(data.map(item => item.bank)).size;
+            const totalAmount = data.reduce((sum, item) => sum + item.nominal, 0);
+            
+            document.getElementById('statTotal').textContent = totalTransactions;
+            document.getElementById('statBanks').textContent = uniqueBanks;
+            document.getElementById('statAmount').textContent = formatCurrency(totalAmount);
+        }
+
+        function updateTable(data) {
+            const tbody = document.getElementById('resultBody');
+            
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <div class="empty-icon">
+                                <img src="https://cdn.areabermain.club/assets/cdn/az1/2025/12/30/20251230/0db3533a8811bee0edcdba6afa7a8c83/e.gif" alt="One Piece">
+                            </div>
+                            <div>No Treasure Found Yet!</div>
+                            <div style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">Start Your Adventure Above</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = data.map((item, index) => `
+                <tr style="animation-delay: ${index * 0.05}s">
+                    <td><strong>${item.bank}</strong></td>
+                    <td>${item.nomorRekening}</td>
+                    <td>${item.namaRekening}</td>
+                    <td>${item.keterangan}</td>
+                    <td><strong>${formatCurrency(item.nominal)}</strong></td>
+                </tr>
+            `).join('');
+        }
+
+        function copyAllData() {
+            if (processedData.length === 0) {
+                showStatus('🏴‍☠️ No Treasure to Claim!', 'info');
+                return;
+            }
+            
+            const rows = processedData.map(item => 
+                `${item.bank}\t${item.nomorRekening}\t${item.namaRekening}\t${item.keterangan}\t${formatCurrency(item.nominal)}`
+            );
+            
+            const text = rows.join('\n');
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showStatus(`💰 Treasure Claimed! ${processedData.length} Records Collected!`, 'success');
+            }).catch(() => {
+                showStatus('❌ Failed to Claim Treasure!', 'error');
+            });
+        }
+
+        // Event listener dengan debounce
+        let debounceTimer;
+        document.getElementById('dataInput').addEventListener('input', function(e) {
+            clearTimeout(debounceTimer);
+            
+            debounceTimer = setTimeout(() => {
+                const inputText = e.target.value;
+                
+                console.log('Input changed, length:', inputText.length);
+                
+                if (inputText.trim() === '') {
+                    processedData = [];
+                    updateTable(processedData);
+                    updateStats(processedData);
+                    showStatus('⚓ Ready to Set Sail!', 'info');
+                    return;
+                }
+                
+                try {
+                    processedData = processData(inputText);
+                    updateTable(processedData);
+                    updateStats(processedData);
+                    
+                    if (processedData.length > 0) {
+                        const totalAmount = processedData.reduce((sum, item) => sum + item.nominal, 0);
+                        showStatus(
+                            `🎉 Treasure Found! ${processedData.length} Records | Total: ${formatCurrency(totalAmount)}`, 
+                            'success'
+                        );
+                    } else {
+                        showStatus('🗺️ Keep Searching for Treasure!', 'info');
+                    }
+                } catch (error) {
+                    console.error('Processing error:', error);
+                    showStatus('⚠️ Navigation Error: ' + error.message, 'error');
+                }
+            }, 300);
         });
+
+        // Initial status
+        showStatus('⚓ Ready to Set Sail on the Grand Line!', 'info');
     </script>
 </body>
 </html>
